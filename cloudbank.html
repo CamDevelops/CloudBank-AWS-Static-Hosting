@@ -1,11 +1,476 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CloudBank</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CloudBank – Banking Above the Rest</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#F0F4FF;color:#1e293b;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:60px;background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);border-bottom:1px solid #e2e8f0;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-logo{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;color:#1e293b;letter-spacing:-.4px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:13.5px;font-weight:500;color:#64748b;padding:6px 13px;border-radius:8px;transition:all .15s}
+.nav-links a:hover{color:#1d4ed8;background:#eff6ff}
+.nav-right{display:flex;align-items:center;gap:8px}
+.btn-ghost{font-size:13.5px;font-weight:600;color:#475569;padding:8px 16px;border-radius:9px;border:1.5px solid #e2e8f0;transition:all .15s;background:#fff}
+.btn-ghost:hover{border-color:#1d4ed8;color:#1d4ed8}
+.btn-primary{font-size:13.5px;font-weight:700;color:#fff;padding:8px 18px;border-radius:9px;background:#1d4ed8;border:none;cursor:pointer;transition:all .18s;box-shadow:0 2px 10px rgba(29,78,216,.3)}
+.btn-primary:hover{background:#1e40af;transform:translateY(-1px);box-shadow:0 4px 16px rgba(29,78,216,.4)}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 48px 60px;background:linear-gradient(135deg,#eef2ff 0%,#f0f9ff 40%,#fefce8 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;right:-120px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(29,78,216,.09),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:10%;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(252,211,77,.15),transparent 70%);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:flex;align-items:center;gap:64px;position:relative;z-index:1}
+.hero-text{flex:1}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:12px;font-weight:600;padding:5px 13px;border-radius:100px;margin-bottom:22px;box-shadow:0 1px 4px rgba(29,78,216,.1)}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#1d4ed8;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+h1{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-1.8px;color:#0f172a;margin-bottom:18px}
+h1 span{color:#1d4ed8}
+.hero-sub{font-size:15.5px;color:#64748b;line-height:1.75;max-width:460px;margin-bottom:32px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.btn-lg{font-size:14px;font-weight:700;color:#fff;padding:12px 24px;border-radius:10px;background:#1d4ed8;border:none;cursor:pointer;transition:all .18s;box-shadow:0 3px 14px rgba(29,78,216,.35);display:inline-flex;align-items:center;gap:7px}
+.btn-lg:hover{background:#1e40af;transform:translateY(-2px);box-shadow:0 6px 20px rgba(29,78,216,.4)}
+.btn-lg-outline{font-size:14px;font-weight:600;color:#334155;padding:12px 22px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;display:inline-flex;align-items:center;gap:7px;transition:all .18s;cursor:pointer}
+.btn-lg-outline:hover{border-color:#1d4ed8;color:#1d4ed8}
+.trust{display:flex;gap:20px;flex-wrap:wrap}
+.trust span{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;color:#94a3b8}
+.trust-check{color:#16a34a;font-weight:800}
+
+.hero-card-area{flex-shrink:0;position:relative;width:320px;height:320px}
+.bank-card{width:300px;height:180px;background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#2563eb 100%);border-radius:18px;padding:22px;box-shadow:0 24px 56px rgba(29,78,216,.38),0 0 0 1px rgba(255,255,255,.08) inset;position:absolute;top:40px;left:10px;animation:cardFloat 5s ease-in-out infinite}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(-1deg)}}
+.bank-card::before{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.08) 0%,transparent 50%);pointer-events:none}
+.card-row1{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.card-brand{color:rgba(255,255,255,.95);font-size:14px;font-weight:800;letter-spacing:.5px}
+.chip-card{width:30px;height:22px;background:#fcd34d;border-radius:4px;opacity:.9;position:relative;overflow:hidden}
+.chip-card::before,.chip-card::after{content:'';position:absolute;background:rgba(146,64,14,.35)}
+.chip-card::before{left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%)}
+.chip-card::after{top:50%;left:0;right:0;height:1px;transform:translateY(-50%)}
+.card-number{color:rgba(255,255,255,.8);font-size:13.5px;letter-spacing:3px;font-family:monospace;margin-bottom:22px}
+.card-row2{display:flex;align-items:flex-end;gap:24px}
+.cl{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.4);margin-bottom:2px}
+.cv{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.9)}
+.card-rings{margin-left:auto;display:flex}
+.ring{width:28px;height:28px;border-radius:50%}
+.ring1{background:rgba(252,211,77,.9)}
+.ring2{background:rgba(239,68,68,.75);margin-left:-11px}
+
+.stat-chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.1);border:1px solid #f1f5f9}
+.chip-balance{top:8px;right:0;animation:chipFloat 4s ease-in-out infinite .5s}
+.chip-reward{bottom:20px;left:0;animation:chipFloat 4s ease-in-out infinite 1.2s}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.chip-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ico-g{background:#dcfce7}
+.ico-y{background:#fef9c3}
+.chip-lbl{font-size:10px;color:#94a3b8;font-weight:500}
+.chip-val{font-size:13.5px;font-weight:800;color:#0f172a}
+
+.stats{background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;padding:24px 48px}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{text-align:center;padding:8px;border-right:1px solid #f1f5f9}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:24px;font-weight:800;color:#0f172a;letter-spacing:-.8px}
+.stat-lbl{font-size:12px;color:#94a3b8;font-weight:500;margin-top:2px}
+
+.sec{padding:80px 48px}
+.sec-alt{background:#fff}
+.sec-inner{max-width:1100px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 13px;border-radius:100px;margin-bottom:13px}
+.sec-head h2{font-size:32px;font-weight:800;color:#0f172a;letter-spacing:-1.1px;line-height:1.2;margin-bottom:10px}
+.sec-head p{font-size:14px;color:#94a3b8;max-width:420px;margin:0 auto}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:26px;transition:all .22s;cursor:default}
+.feat-card:hover{border-color:#bfdbfe;box-shadow:0 6px 24px rgba(29,78,216,.09);transform:translateY(-3px)}
+.feat-wide{grid-column:span 2}
+.f-icon{width:40px;height:40px;background:#eff6ff;color:#1d4ed8;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.feat-card h3{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:6px}
+.feat-card p{font-size:13px;color:#64748b;line-height:1.65}
+.t-demo{display:flex;align-items:center;gap:12px;margin-top:18px;background:#f8fafc;border-radius:10px;padding:12px 16px}
+.t-node{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:#94a3b8;font-weight:500}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.av-b{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.av-g{background:linear-gradient(135deg,#34d399,#059669)}
+.av-p{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.av-r{background:linear-gradient(135deg,#fb7185,#e11d48)}
+.av-a{background:linear-gradient(135deg,#fbbf24,#d97706)}
+.t-line{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px}
+.t-bar{width:100%;height:2px;background:linear-gradient(90deg,#bfdbfe,#1d4ed8);border-radius:2px;position:relative}
+.t-dot{width:8px;height:8px;background:#1d4ed8;border-radius:50%;position:absolute;top:-3px;animation:moveDot 2s linear infinite;box-shadow:0 0 6px #3b82f6}
+@keyframes moveDot{0%{left:0}100%{left:calc(100% - 8px)}}
+.t-amt{font-size:11px;font-weight:700;color:#1d4ed8;font-family:monospace}
+
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.price-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:28px 24px;transition:all .22s;display:flex;flex-direction:column}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.1)}
+.price-featured{background:linear-gradient(150deg,#1e3a8a,#1d4ed8 60%,#2563eb);border-color:transparent;box-shadow:0 12px 40px rgba(29,78,216,.4)}
+.price-badge{display:inline-block;background:#fcd34d;color:#78350f;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:12px;align-self:flex-start}
+.price-tier{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;margin-bottom:10px}
+.price-featured .price-tier{color:rgba(255,255,255,.55)}
+.price-num{display:flex;align-items:flex-start;line-height:1;color:#0f172a;margin-bottom:10px}
+.price-num sup{font-size:16px;font-weight:700;margin-top:5px}
+.price-big{font-size:48px;font-weight:800;letter-spacing:-2px}
+.price-num sub{font-size:13px;color:#94a3b8;align-self:flex-end;padding-bottom:6px;font-weight:500}
+.price-featured .price-num{color:#fff}
+.price-featured .price-num sub{color:rgba(255,255,255,.5)}
+.price-card>p{font-size:13px;color:#64748b;margin-bottom:20px;line-height:1.6}
+.price-featured>p{color:rgba(255,255,255,.65)}
+.price-list{display:flex;flex-direction:column;gap:9px;margin-bottom:26px;flex:1}
+.price-list li{font-size:13px;color:#475569;padding-left:18px;position:relative;line-height:1.5}
+.price-list li::before{content:'✓';position:absolute;left:0;color:#1d4ed8;font-weight:800;font-size:11px}
+.price-featured .price-list li{color:rgba(255,255,255,.85)}
+.price-featured .price-list li::before{color:#fcd34d}
+.btn-plan{display:block;width:100%;text-align:center;font-size:13.5px;font-weight:700;padding:11px;border-radius:10px;border:1.5px solid #1d4ed8;color:#1d4ed8;background:transparent;cursor:pointer;transition:all .18s}
+.btn-plan:hover{background:#1d4ed8;color:#fff}
+.btn-plan-w{display:block;width:100%;text-align:center;font-size:13.5px;font-weight:700;padding:11px;border-radius:10px;background:#fff;color:#1d4ed8;border:none;cursor:pointer;transition:all .18s}
+.btn-plan-w:hover{background:#eff6ff}
+
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.testi-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:24px;transition:all .22s}
+.testi-card:hover{border-color:#bfdbfe;box-shadow:0 6px 24px rgba(29,78,216,.08);transform:translateY(-2px)}
+.stars{color:#f59e0b;font-size:13px;letter-spacing:2px;margin-bottom:12px}
+.testi-card p{font-size:13.5px;color:#475569;line-height:1.72;margin-bottom:18px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-author strong{font-size:13px;font-weight:700;color:#0f172a;display:block}
+.testi-author span{font-size:11.5px;color:#94a3b8}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+.contact-left h2{font-size:30px;font-weight:800;color:#0f172a;letter-spacing:-1.1px;line-height:1.2;margin:10px 0 12px}
+.contact-left h2 span{color:#1d4ed8}
+.contact-left>p{font-size:14px;color:#64748b;line-height:1.75;margin-bottom:24px}
+.contact-info{display:flex;flex-direction:column;gap:12px}
+.contact-info a{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500;color:#475569;transition:color .15s}
+.contact-info a:hover{color:#1d4ed8}
+.cform{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:26px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg label{font-size:12px;font-weight:600;color:#475569}
+.fg input,.fg textarea{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:9px;padding:10px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#1e293b;outline:none;resize:none;transition:border-color .18s}
+.fg input:focus,.fg textarea:focus{border-color:#1d4ed8;background:#fff}
+.fg input::placeholder,.fg textarea::placeholder{color:#cbd5e1}
+.btn-submit{width:100%;background:#1d4ed8;color:#fff;font-size:14px;font-weight:700;padding:12px;border-radius:10px;border:none;cursor:pointer;transition:all .18s;box-shadow:0 3px 12px rgba(29,78,216,.3)}
+.btn-submit:hover{background:#1e40af;transform:translateY(-1px)}
+.form-ok{display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:16px;padding:48px 24px}
+.form-ok h4{font-size:17px;font-weight:700;color:#0f172a}
+.form-ok p{font-size:13px;color:#64748b}
+
+footer{background:#0f172a;color:#64748b;padding:56px 48px 0}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 2fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07)}
+.f-logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#fff;margin-bottom:12px}
+.footer-brand p{font-size:13px;line-height:1.7;max-width:240px}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.footer-cols h5{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:14px}
+.footer-cols ul{display:flex;flex-direction:column;gap:9px}
+.footer-cols a{font-size:13px;color:#475569;transition:color .15s}
+.footer-cols a:hover{color:#94a3b8}
+.footer-bar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:16px;flex-wrap:wrap}
+.footer-bar p{font-size:11.5px;color:#334155;line-height:1.6}
+.f-badges{display:flex;gap:6px}
+.f-badge{font-size:10px;font-weight:700;letter-spacing:.8px;color:#475569;border:1px solid rgba(255,255,255,.09);padding:3px 9px;border-radius:5px}
+
+.fade-up{opacity:0;transform:translateY(22px);animation:fu .6s cubic-bezier(.22,1,.36,1) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.44s}
+@keyframes fu{to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .hero{padding:90px 24px 60px}
+  .hero-inner{flex-direction:column;gap:40px;text-align:center}
+  h1{font-size:36px}
+  .hero-btns,.trust{justify-content:center}
+  .hero-sub{margin:0 auto 28px}
+  .hero-card-area{margin:0 auto}
+  .stats{padding:24px}
+  .sec{padding:64px 24px}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .feat-wide{grid-column:1/-1}
+  .price-grid{grid-template-columns:1fr;max-width:360px;margin:0 auto}
+  .testi-grid{grid-template-columns:1fr}
+  .contact-wrap{grid-template-columns:1fr;gap:36px}
+  footer{padding:48px 24px 0}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .footer-cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  h1{font-size:30px}
+  .hero-card-area{width:280px}
+  .bank-card{width:270px}
+  .feat-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:1fr 1fr;gap:16px}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-    <h1>Welcome to CloudBank</h1>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="7" fill="#1D4ED8"/>
+      <path d="M8 14C8 10.686 10.686 8 14 8C17.314 8 20 10.686 20 14C20 17.314 17.314 20 14 20" stroke="#FCD34D" stroke-width="2.3" stroke-linecap="round"/>
+      <line x1="14" y1="5.5" x2="14" y2="8.5" stroke="white" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>
+      <line x1="14" y1="19.5" x2="14" y2="22.5" stroke="white" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>
+    </svg>
+    CloudBank
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#" class="btn-ghost">Sign In</a>
+    <a href="#" class="btn-primary">Open Account</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="badge fade-up"><span class="badge-dot"></span>Trusted by 2M+ customers worldwide</div>
+      <h1 class="fade-up d1">Banking that lives<br/><span>in the cloud.</span></h1>
+      <p class="hero-sub fade-up d2">Manage, grow, and protect your money — all in one place. No hidden fees. No branches. Just banking done right.</p>
+      <div class="hero-btns fade-up d3">
+        <a href="#" class="btn-lg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Get Started Free
+        </a>
+        <a href="#features" class="btn-lg-outline">See Features</a>
+      </div>
+      <div class="trust fade-up d4">
+        <span><span class="trust-check">✓</span> FDIC Insured</span>
+        <span><span class="trust-check">✓</span> 256-bit SSL</span>
+        <span><span class="trust-check">✓</span> Zero Monthly Fees</span>
+      </div>
+    </div>
+
+    <div class="hero-card-area fade-up d2">
+      <div class="bank-card">
+        <div class="card-row1">
+          <span class="card-brand">CloudBank</span>
+          <div class="chip-card"></div>
+        </div>
+        <div class="card-number">4521 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 8834</div>
+        <div class="card-row2">
+          <div><div class="cl">Card Holder</div><div class="cv">Alex Johnson</div></div>
+          <div><div class="cl">Expires</div><div class="cv">09/29</div></div>
+          <div class="card-rings"><div class="ring ring1"></div><div class="ring ring2"></div></div>
+        </div>
+      </div>
+      <div class="stat-chip chip-balance">
+        <div class="chip-ico ico-g">📈</div>
+        <div><div class="chip-lbl">Total Balance</div><div class="chip-val">$48,290.00</div></div>
+      </div>
+      <div class="stat-chip chip-reward">
+        <div class="chip-ico ico-y">⭐</div>
+        <div><div class="chip-lbl">Cashback Earned</div><div class="chip-val">$312.50</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal"><div class="stat-num">2M+</div><div class="stat-lbl">Active Customers</div></div>
+    <div class="stat-item reveal"><div class="stat-num">$18B+</div><div class="stat-lbl">Assets Managed</div></div>
+    <div class="stat-item reveal"><div class="stat-num">99.99%</div><div class="stat-lbl">Uptime SLA</div></div>
+    <div class="stat-item reveal"><div class="stat-num">4.9 ★</div><div class="stat-lbl">App Store Rating</div></div>
+  </div>
+</div>
+
+<section class="sec" id="features">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="sec-tag">What We Offer</div>
+      <h2>Everything you need,<br/>nothing you don't.</h2>
+      <p>Powerful features built around simplicity and security.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card feat-wide reveal">
+        <div class="f-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <h3>Instant Transfers</h3>
+        <p>Send money to anyone in seconds. Real-time domestic and international confirmations with zero surprises.</p>
+        <div class="t-demo">
+          <div class="t-node"><div class="av av-b">AJ</div><span>You</span></div>
+          <div class="t-line"><div class="t-bar"><div class="t-dot"></div></div><span class="t-amt">$250.00</span></div>
+          <div class="t-node"><div class="av av-g">SM</div><span>Sarah</span></div>
+        </div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="f-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Bank-Level Security</h3>
+        <p>Biometric auth, 256-bit AES encryption, and 24/7 fraud monitoring keep your money safe.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="f-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>High-Yield Savings</h3>
+        <p>Earn up to 5.20% APY. No minimums, no caps — your money works harder for you.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="f-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Smart Dashboard</h3>
+        <p>AI-powered spending insights, budgets, and auto-categorization in one clean view.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="f-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Global Access</h3>
+        <p>Zero forex fees in 180+ countries. Free ATM rebates wherever you go.</p>
+      </div>
+      <div class="feat-card feat-wide reveal">
+        <div class="f-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg></div>
+        <h3>Cashback Rewards</h3>
+        <p>Earn up to 3% cashback on every purchase — automatically deposited into your account each month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="pricing">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Pricing</div>
+      <h2>Choose your plan.</h2>
+      <p>Flexible options for every financial goal.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="price-tier">Starter</div>
+        <div class="price-num"><sup>$</sup><span class="price-big">0</span><sub>/mo</sub></div>
+        <p>Perfect for getting started with modern banking.</p>
+        <ul class="price-list">
+          <li>Free checking account</li><li>Virtual debit card</li><li>1% cashback on purchases</li><li>Mobile &amp; web banking</li><li>FDIC insured up to $250K</li>
+        </ul>
+        <a href="#" class="btn-plan">Open Free Account</a>
+      </div>
+      <div class="price-card price-featured reveal">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-tier">Cloud Pro</div>
+        <div class="price-num"><sup>$</sup><span class="price-big">9</span><sub>/mo</sub></div>
+        <p>For those who want more from their bank.</p>
+        <ul class="price-list">
+          <li>Everything in Starter</li><li>5.20% APY savings rate</li><li>3% cashback everywhere</li><li>Zero forex fees globally</li><li>Priority 24/7 support</li><li>Free international wires</li>
+        </ul>
+        <a href="#" class="btn-plan-w">Get Cloud Pro</a>
+      </div>
+      <div class="price-card reveal">
+        <div class="price-tier">Business</div>
+        <div class="price-num"><sup>$</sup><span class="price-big">29</span><sub>/mo</sub></div>
+        <p>Built for founders, freelancers, and small teams.</p>
+        <ul class="price-list">
+          <li>Everything in Cloud Pro</li><li>Multi-user access</li><li>ACH &amp; wire transfers</li><li>Invoicing &amp; billing tools</li><li>Dedicated account manager</li>
+        </ul>
+        <a href="#" class="btn-plan">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="sec-inner">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Reviews</div>
+      <h2>Loved by real people.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Switched from my old bank and never looked back. The savings rate alone more than pays for the Pro subscription."</p>
+        <div class="testi-author"><div class="av av-p">MK</div><div><strong>Marcus K.</strong><span>Software Engineer, Austin TX</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The international card is a game changer for travel. No fees, instant conversion, and the app looks amazing."</p>
+        <div class="testi-author"><div class="av av-r">LT</div><div><strong>Lena T.</strong><span>Digital Nomad &amp; Consultant</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Set up my business account in 5 minutes. The invoicing tools saved us from a whole extra software subscription."</p>
+        <div class="testi-author"><div class="av av-a">DR</div><div><strong>David R.</strong><span>Founder, Riverstone Studio</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="contact">
+  <div class="sec-inner">
+    <div class="contact-wrap">
+      <div class="contact-left reveal">
+        <div class="sec-tag" style="text-align:left">Get In Touch</div>
+        <h2>Ready to bank <span>smarter?</span></h2>
+        <p>Open your account in under 3 minutes. No credit check. No paperwork. No branch visits required.</p>
+        <div class="contact-info">
+          <a href="mailto:support@cloudbank.io">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            support@cloudbank.io
+          </a>
+          <a href="tel:+18001234567">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.54 3.49 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.51a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            1-800-CLOUD-BK
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="cform" id="cForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="Alex" required/></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Johnson" required/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="alex@email.com" required/></div>
+          <div class="fg"><label>Message</label><textarea rows="4" placeholder="How can we help you?"></textarea></div>
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+        <div class="form-ok" id="formOk">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <h4>Message sent!</h4>
+          <p>We'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="f-logo">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="7" fill="#1D4ED8"/>
+          <path d="M8 14C8 10.686 10.686 8 14 8C17.314 8 20 10.686 20 14C20 17.314 17.314 20 14 20" stroke="#FCD34D" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>
+        CloudBank
+      </div>
+      <p>Smart banking for the modern world. Secure, simple, and always available.</p>
+    </div>
+    <div class="footer-cols">
+      <div><h5>Product</h5><ul><li><a href="#">Features</a></li><li><a href="#">Security</a></li><li><a href="#">Pricing</a></li><li><a href="#">Roadmap</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+      <div><h5>Legal</h5><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li><li><a href="#">FDIC Notice</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <p>© 2025 CloudBank Inc. Banking services provided by CloudBank Financial, Member FDIC.</p>
+    <div class="f-badges"><span class="f-badge">FDIC</span><span class="f-badge">SSL 256</span><span class="f-badge">SOC 2</span></div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20)},{passive:true});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';obs.observe(el)});
+function submitForm(e){e.preventDefault();const b=e.target.querySelector('.btn-submit');b.textContent='Sending…';b.disabled=true;setTimeout(()=>{document.getElementById('cForm').style.display='none';document.getElementById('formOk').style.display='flex'},900)}
+</script>
 </body>
 </html>
